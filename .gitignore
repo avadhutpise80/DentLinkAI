@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+media/
+staticfiles/
+
+# Database backup files
+*.dump
+
+# Generated invoice PDF
+Bill.pdf

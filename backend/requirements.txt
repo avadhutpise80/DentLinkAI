@@ -1,0 +1,8 @@
+Django==6.1.3
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+psycopg[binary]
+python-dotenv
+Pillow
+razorpay
