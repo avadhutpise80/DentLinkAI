@@ -1,41 +1,322 @@
-# DentLinkAI
+# DentLinkAI 🦷
+### Dental Practice & Laboratory Management Platform
 
-React + Vite frontend and Django REST Framework + PostgreSQL backend.
+DentLinkAI is a full-stack web application designed to connect dentists and dental laboratories through a centralized digital platform.
 
-## Included
-- JWT authentication and Dentist/Lab/Admin roles
-- Dentist and Lab dashboards
-- Patient management, lab discovery, materials and lab pricing
-- Dental lab order workflow and order status tracking
-- Required cancellation reason in the order API
-- Private Dentist/Lab order messaging
-- Invoice generation for delivered orders and print-to-PDF
-- Editable Dentist/Lab account profile
-- Subscription plans and admin management
+It simplifies dental practice workflows, laboratory collaboration, material management, order tracking, subscriptions, and invoice management.
 
-## Project structure
-- `backend/` Django REST API
-- `frontend/` React/Vite UI
+**Live Demo:** https://65.0.179.50
 
-## Local setup
+**GitHub Repository:** https://github.com/avadhutpise80/DentLinkAI
 
-### Backend
-1. Create and activate a Python virtual environment.
-2. Run `pip install -r requirements.txt` from `backend/`.
-3. Copy `.env.example` to `.env` and fill in your local PostgreSQL credentials. Never commit `.env`.
-4. Create the PostgreSQL database named in `DB_NAME`.
-5. Run `python manage.py migrate`.
-6. Run `python manage.py createsuperuser` if an admin account is needed.
-7. Run `python manage.py runserver`.
+---
 
-### Frontend
-1. Copy `frontend/.env.example` to `frontend/.env`.
-2. Set `VITE_API_BASE_URL=http://127.0.0.1:8000/api`.
-3. Run `npm install` then `npm run dev` from `frontend/`.
+## 🚀 Key Features
 
-## Important notes
-- Invoice generation is available for delivered orders. The invoice page uses the browser print dialog; choose **Save as PDF**.
-- Payment status changes are restricted to Admin by the existing backend API.
-- Order chat is available only to the Dentist and Lab assigned to that order.
-- The project is a local-development submission build, not a production deployment. Before production, set `DEBUG=False`, configure secure hosts/HTTPS, rotate secrets, configure production email/storage, and run the full test suite.
-- Existing database data is not included. Use your own PostgreSQL database and `.env` values.
+### Authentication & User Management
+- JWT-based authentication.
+- Role-based access control.
+- Separate Admin, Dentist, and Lab accounts.
+- User registration, login, and profile management.
+
+### Dentist Features
+- Dentist dashboard.
+- Patient management.
+- Discover and connect with dental laboratories.
+- Browse dental materials and pricing.
+- Create and manage laboratory orders.
+- Track order status.
+- Communicate with assigned laboratories.
+- Generate and print invoices.
+
+### Dental Laboratory Features
+- Laboratory dashboard.
+- Manage dental materials.
+- Configure material pricing.
+- Manage incoming orders.
+- Update order status.
+- Communicate with assigned dentists.
+
+### Admin Features
+- Admin dashboard.
+- Manage users and account roles.
+- Manage subscription plans.
+- Monitor subscriptions and platform activity.
+
+### Subscription & Payments
+- Free, Basic, Pro, and Premium subscription plans.
+- Subscription management.
+- Razorpay payment gateway integration.
+- Test Mode checkout and payment verification.
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite 7, JavaScript |
+| Backend | Python, Django, Django REST Framework |
+| Authentication | JWT |
+| Database | PostgreSQL |
+| Payments | Razorpay |
+| Deployment | Docker, Docker Compose |
+| Web Server | Nginx, Gunicorn |
+| Cloud Infrastructure | AWS EC2, AWS RDS |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+```text
+              Users
+        Dentist / Lab / Admin
+                  |
+                  v
+          React Frontend
+               |
+               v
+          Nginx Web Server
+               |
+               v
+        Django REST API
+          (Gunicorn)
+               |
+               v
+          PostgreSQL
+           (AWS RDS)
+
+       External Integration
+               |
+        Razorpay Test Mode
+```
+
+### Deployment Architecture
+- React frontend served through Nginx.
+- Django REST API served through Gunicorn.
+- Docker containers for application services.
+- AWS EC2 for application hosting.
+- AWS RDS for PostgreSQL database hosting.
+- HTTPS configured using Let's Encrypt IP-based certificates.
+
+---
+
+## 📂 Project Structure
+
+```text
+DentLinkAI/
+│
+├── backend/
+│   ├── accounts/
+│   ├── patients/
+│   ├── materials/
+│   ├── orders/
+│   ├── subscriptions/
+│   ├── billing/
+│   ├── config/
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── Dockerfile
+│   └── package.json
+│
+├── docker-compose.yml
+├── .gitignore
+├── .env.example
+└── README.md
+```
+
+---
+
+## ⚙️ Local Installation
+
+### Prerequisites
+- Python 3.12+
+- Node.js 22+
+- PostgreSQL
+- Git
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/avadhutpise80/DentLinkAI.git
+cd DentLinkAI
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+
+python -m venv venv
+```
+
+Activate the environment.
+
+Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the environment variables using the provided `.env.example` template.
+
+Create a PostgreSQL database and configure its credentials.
+
+Run migrations:
+
+```bash
+python manage.py migrate
+```
+
+Create an administrator:
+
+```bash
+python manage.py createsuperuser
+```
+
+Start the backend:
+
+```bash
+python manage.py runserver
+```
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+```
+
+Configure `frontend/.env` using `frontend/.env.example`.
+
+Set the local API URL:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000/api
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+---
+
+## 🐳 Docker Deployment
+
+The project includes Dockerfiles for both frontend and backend.
+
+Start the application:
+
+```bash
+docker compose up -d --build
+```
+
+Check running containers:
+
+```bash
+docker compose ps
+```
+
+View logs:
+
+```bash
+docker compose logs -f
+```
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+Production deployment uses AWS EC2 and AWS RDS.
+
+---
+
+## 💳 Payment Integration
+
+DentLinkAI integrates Razorpay for subscription payments.
+
+Implemented payment workflow:
+- Create subscription payment orders.
+- Process Razorpay checkout.
+- Verify payment signatures.
+- Activate subscriptions after successful payment.
+- Handle payment status verification.
+
+**Current payment environment:** Razorpay Test Mode. Real payment activation and merchant production approval are pending.
+
+---
+
+## 🔐 Security
+
+- Environment variables used for sensitive configuration.
+- `.env` files excluded from Git.
+- AWS private keys excluded from Git.
+- JWT authentication.
+- Role-based API permissions.
+- Private Dentist/Lab order communication.
+- HTTPS configured for the deployed website.
+
+Never publish database credentials, API secrets, private keys, or production environment files.
+
+---
+
+## 🌐 Live Deployment
+
+**Website:** https://65.0.179.50
+
+**Admin Panel:** https://65.0.179.50/admin/
+
+Infrastructure:
+- AWS EC2
+- AWS RDS PostgreSQL
+- Docker
+- Nginx
+- Gunicorn
+- Let's Encrypt HTTPS
+
+Note: The website currently uses an IP-based HTTPS certificate rather than a custom domain. Production email and live payment activation remain pending.
+
+---
+
+## 🔮 Future Enhancements
+
+- AI-powered dental workflow assistance.
+- Automated email notifications.
+- Production payment activation.
+- Advanced analytics and reporting.
+- Custom domain and enhanced production infrastructure.
+
+AI functionality is planned for a future phase and is not currently implemented.
+
+---
+
+## 👨‍💻 Developer
+
+**Avadhut Pise**
+
+MCA | Full-Stack Python Developer
+
+GitHub: https://github.com/avadhutpise80
+
+---
+
+## 📄 License
+
+Add a license before permitting reuse or redistribution of this project.
