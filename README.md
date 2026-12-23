@@ -10,6 +10,22 @@ It simplifies dental practice workflows, laboratory collaboration, material mana
 **GitHub Repository:** https://github.com/avadhutpise80/DentLinkAI
 
 ---
+## 📸 Application Screenshots
+
+### Application Interface
+
+![Screenshot 01](docs/screenshots/screenshot-01.png)
+![Screenshot 02](docs/screenshots/screenshot-02.png)
+![Screenshot 03](docs/screenshots/screenshot-03.png)
+![Screenshot 04](docs/screenshots/screenshot-04.png)
+![Screenshot 05](docs/screenshots/screenshot-05.png)
+![Screenshot 06](docs/screenshots/screenshot-06.png)
+![Screenshot 07](docs/screenshots/screenshot-07.png)
+![Screenshot 08](docs/screenshots/screenshot-08.png)
+![Screenshot 09](docs/screenshots/screenshot-09.png)
+![Screenshot 10](docs/screenshots/screenshot-10.png)
+![Screenshot 11](docs/screenshots/screenshot-11.png)
+![Screenshot 12](docs/screenshots/screenshot-12.png)
 
 ## 🚀 Key Features
 
